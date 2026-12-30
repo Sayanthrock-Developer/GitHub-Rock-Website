@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Rock — Free Open-Source GitHub Client for Android</title>
+<meta name="description" content="Download GitHub Rock, the free open-source native Android GitHub client by Sayanth Rock. Live latest release, APK download, web app sign-in, repositories, issues, pull requests, Actions and app updates.">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://sayanthrock-developer.github.io/GitHub-Rock-Website/">
+<link rel="icon" href="https://sayanthrock-developer.github.io/GitHub-Rock/web/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GitHub Rock — GitHub, built for Android">
+<meta property="og:description" content="Free and open-source native Android GitHub client. Get the latest APK or open the web app.">
+<meta property="og:url" content="https://sayanthrock-developer.github.io/GitHub-Rock-Website/">
+<meta property="og:image" content="https://sayanthrock-developer.github.io/GitHub-Rock/web/icon.svg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitHub Rock","applicationCategory":"DeveloperApplication","operatingSystem":"Android 10 or newer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Sayanth Rock"},"license":"https://www.apache.org/licenses/LICENSE-2.0","downloadUrl":"https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest","url":"https://sayanthrock-developer.github.io/GitHub-Rock-Website/"}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="GitHub Rock home">
+    <img src="https://sayanthrock-developer.github.io/GitHub-Rock/web/icon.svg" alt="GitHub Rock logo" width="42" height="42">
+    <span>GitHub Rock</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#release">Latest release</a>
+    <a href="#connect">Connect</a>
+    <a href="https://github.com/Sayanthrock-Developer/GitHub-Rock">Source</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Made by Sayanth Rock · Free and open source</p>
+    <h1>Your GitHub workspace, built for Android.</h1>
+    <p class="lead">Browse repositories, manage issues and pull requests, follow GitHub Actions builds, download release APKs and check app updates — with real GitHub data.</p>
+    <div class="actions">
+      <a id="downloadBtn" class="button primary" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Download the Android APK</a>
+      <a class="button" href="githubrock://home">Open in the app</a>
+      <a class="button" href="https://sayanthrock-developer.github.io/GitHub-Rock/web/">Open web app / sign in</a>
+    </div>
+    <p id="liveStatus" class="status" role="status">Loading the latest release from GitHub…</p>
+    <div class="stats" aria-label="Live GitHub repository statistics">
+      <div><strong id="statVersion">—</strong><span>Latest version</span></div>
+      <div><strong id="statStars">—</strong><span>GitHub stars</span></div>
+      <div><strong id="statForks">—</strong><span>Forks</span></div>
+      <div><strong id="statDownloads">—</strong><span>APK downloads</span></div>
+    </div>
+  </div>
+  <div class="phone" aria-label="GitHub Rock app preview">
+    <div class="phone-head">
+      <img src="https://sayanthrock-developer.github.io/GitHub-Rock/web/icon.svg" alt="" width="34" height="34">
+      <div><strong>GitHub Rock</strong><small id="phoneVersion">Android app</small></div>
+    </div>
+    <a href="githubrock://home">Home <span>›</span></a>
+    <a href="githubrock://repositories">Repositories <span>›</span></a>
+    <a href="githubrock://builds">Builds <span>›</span></a>
+    <a href="githubrock://downloads">Downloads <span>›</span></a>
+    <a href="githubrock://notifications">Notifications <span>›</span></a>
+    <a href="githubrock://profile">Profile <span>›</span></a>
+    <p>Tap a row on Android to open that screen in the installed app.</p>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <h2>What it does</h2>
+  <div class="grid">
+    <article><h3>Repositories</h3><p>Files, README, branches, commits and releases, with repository-link search.</p></article>
+    <article><h3>Issues &amp; pull requests</h3><p>Comments, labels, reviews and the work that needs your attention.</p></article>
+    <article><h3>GitHub Actions</h3><p>Workflows, runs, jobs, logs and artifacts from your phone.</p></article>
+    <article><h3>Downloads &amp; updates</h3><p>Release downloads with progress, pause and resume, plus update checks for linked installed apps.</p></article>
+    <article><h3>Gists &amp; Explore</h3><p>Read and create gists, search GitHub and discover repositories.</p></article>
+    <article><h3>Your way</h3><p>Notifications, themes, interface languages and a layout made for one-hand use.</p></article>
+  </div>
+</section>
+
+<section id="release" class="section card">
+  <div>
+    <p class="eyebrow">Connected live to the app repository</p>
+    <h2 id="releaseTitle">Latest release</h2>
+    <p id="releaseMeta">Release details load directly from GitHub. No copied version numbers.</p>
+    <pre id="releaseNotes" hidden></pre>
+    <div class="actions">
+      <a id="releaseDownload" class="button primary" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Download APK</a>
+      <a id="releasePage" class="button" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Release notes</a>
+      <a id="checksumLink" class="button" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest" hidden>SHA-256 checksum</a>
+    </div>
+  </div>
+</section>
+
+<section id="connect" class="section">
+  <h2>Website and app, virtually connected</h2>
+  <div class="grid">
+    <article><h3>Same live release</h3><p>This page reads the latest version, APK size and download count from the GitHub-Rock repository every time it loads.</p></article>
+    <article><h3>Open in app</h3><p>Android deep links open Home, Repositories, Builds, Downloads, Notifications and Profile in the installed app.</p></article>
+    <article><h3>Web app sign-in</h3><p>Use the existing GitHub Rock web app in the browser when the Android app is not installed.</p><p><a href="https://sayanthrock-developer.github.io/GitHub-Rock/web/">Open the web app →</a></p></article>
+  </div>
+  <p class="note">Honest limit: this static website cannot sync your private app login or local app data. Sign-in stays in the app or web app; the website only reads public GitHub release and repository data.</p>
+  <div class="actions">
+    <button id="installBtn" class="button" type="button" hidden>Install this website</button>
+    <button id="shareBtn" class="button" type="button">Share GitHub Rock</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>GitHub Rock is free and open source under the Apache License 2.0. Android 10 or newer.</p>
+  <p><a href="https://github.com/Sayanthrock-Developer/GitHub-Rock">App source</a> · <a href="https://github.com/Sayanthrock-Developer/GitHub-Rock-Website">Website source</a> · <a href="https://github.com/Sayanthrock-Developer">Sayanthrock-Developer</a></p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
