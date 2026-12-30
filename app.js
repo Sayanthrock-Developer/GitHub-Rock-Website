@@ -96,3 +96,67 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
 
 // Big update banner dismiss (shows again for the next new version).
 $("bigUpdateDismiss").addEventListener("click", () => { $("bigUpdateBanner").hidden = true; });
+
+
+// Screenshot carousel: swipe/slide one by one, auto-slide with bottom progress,
+// dots/arrows, pause on touch/hover/focus, lightbox. Original code.
+(() => {
+  const track = $("carouselTrack"), viewport = $("carouselViewport");
+  if (!track || !viewport) return;
+  const slides = [...track.children], dotsBox = $("carouselDots"), bar = $("carouselProgress");
+  let index = 0, timer = null, paused = false, startX = null, deltaX = 0;
+  const dots = slides.map((_, i) => {
+    const d = document.createElement("button");
+    d.type = "button"; d.setAttribute("aria-label", `Screenshot ${i + 1}`);
+    d.addEventListener("click", () => { go(i); restart(); });
+    dotsBox.appendChild(d); return d;
+  });
+  function go(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    slides.forEach((s, j) => s.classList.toggle("active", j === index));
+    dots.forEach((d, j) => { d.classList.toggle("active", j === index); d.setAttribute("aria-current", j === index); });
+  }
+  function restart() {
+    clearTimeout(timer); timer = null;
+    if (bar) { bar.classList.remove("run"); void bar.offsetWidth; }
+    if (reduced || paused || document.hidden || slides.length < 2) return;
+    if (bar) bar.classList.add("run");
+    timer = setTimeout(() => { go(index + 1); restart(); }, 4000);
+  }
+  const pause = (v) => { paused = v; restart(); };
+  $("carouselPrev").addEventListener("click", () => { go(index - 1); restart(); });
+  $("carouselNext").addEventListener("click", () => { go(index + 1); restart(); });
+  viewport.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { go(index - 1); restart(); }
+    if (e.key === "ArrowRight") { go(index + 1); restart(); }
+  });
+  viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; deltaX = 0; pause(true); });
+  viewport.addEventListener("pointermove", (e) => { if (startX !== null) deltaX = e.clientX - startX; });
+  const endSwipe = () => {
+    if (startX === null) return;
+    if (Math.abs(deltaX) > 45) go(index + (deltaX < 0 ? 1 : -1));
+    startX = null; deltaX = 0; pause(false);
+  };
+  viewport.addEventListener("pointerup", endSwipe);
+  viewport.addEventListener("pointercancel", endSwipe);
+  const box = $("screenshotCarousel");
+  box.addEventListener("mouseenter", () => pause(true));
+  box.addEventListener("mouseleave", () => pause(false));
+  box.addEventListener("focusin", () => pause(true));
+  box.addEventListener("focusout", () => pause(false));
+  document.addEventListener("visibilitychange", restart);
+  // Lightbox (only on a tap, not after a swipe)
+  const dlg = $("lightbox"), img = $("lightboxImg");
+  document.querySelectorAll(".shot-btn").forEach((b) => b.addEventListener("click", () => {
+    if (Math.abs(deltaX) > 10) return;
+    img.src = b.dataset.full;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    pause(true);
+  }));
+  const close = () => { dlg.close ? dlg.close() : dlg.removeAttribute("open"); pause(false); };
+  $("lightboxClose").addEventListener("click", close);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => pause(false));
+  go(0); restart();
+})();
