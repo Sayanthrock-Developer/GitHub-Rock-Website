@@ -5,12 +5,15 @@ const fmt = (n) => new Intl.NumberFormat("en", { notation: n >= 10000 ? "compact
 const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+  const r = await fetch(url, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
   if (!r.ok) throw new Error(`GitHub API ${r.status}`);
   return r.json();
 }
 
+let loadingLive = false;
 async function loadLive() {
+  if (loadingLive) return;
+  loadingLive = true;
   try {
     const [repo, release] = await Promise.all([
       getJson(API),
@@ -34,13 +37,30 @@ async function loadLive() {
     if (release.html_url) $("releasePage").href = release.html_url;
     if (checksum) { $("checksumLink").href = checksum.browser_download_url; $("checksumLink").hidden = false; }
     if (release.body) { $("releaseNotes").textContent = release.body; $("releaseNotes").hidden = false; }
+    const seen = localStorage.getItem("github-rock-seen-version");
+    if (seen && release.tag_name && seen !== release.tag_name) {
+      $("newUpdate").textContent = `New update available: ${release.tag_name}. Download it below — no need to edit this website.`;
+      $("newUpdate").hidden = false;
+    }
+    if (release.tag_name) localStorage.setItem("github-rock-seen-version", release.tag_name);
+    $("whatsNewTitle").textContent = release.tag_name ? `What's new in ${release.tag_name}` : "What's new";
+    $("lastChecked").textContent = `Auto-checked ${new Date().toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" })}. New releases appear here automatically.`;
     $("liveStatus").textContent = `Live from GitHub: ${release.tag_name} is the latest release.`;
   } catch (e) {
     $("liveStatus").textContent = "Live release details could not load. The download button opens the latest GitHub release.";
     $("releaseMeta").textContent = "Open the release page for the newest version and APK.";
+  } finally {
+    loadingLive = false;
   }
 }
 loadLive();
+// Automatically show new GitHub-Rock releases without editing the website:
+// re-check every 5 minutes, when the tab becomes visible/focused, and when back online.
+setInterval(() => { if (!document.hidden) loadLive(); }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLive(); });
+addEventListener("focus", loadLive);
+addEventListener("online", loadLive);
+$("checkUpdateBtn").addEventListener("click", loadLive);
 
 // Smooth original reveal animations (behaviour studied, no code copied).
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
