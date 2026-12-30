@@ -1,6 +1,14 @@
 # GitHub Rock Website
 
-Official website for [GitHub Rock](https://github.com/Sayanthrock-Developer/GitHub-Rock), the free open-source native Android GitHub client by Sayanth Rock.
+Official website for [GitHub Rock](https://github.com/Sayanthrock-Developer/GitHub-Rock), the free open-source native Android GitHub client by Sayanth Rock — repositories, issues, pull requests, GitHub Actions, release APK downloads and app updates on Android.
+
+**Live site:** https://github-rock-website.vercel.app/ ·
+**Download the app:** https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest ·
+**Automatic updates:** [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Sayanthrock-Developer/GitHub-Rock)
+
+![Latest release](https://img.shields.io/github/v/release/Sayanthrock-Developer/GitHub-Rock?style=for-the-badge&label=Latest%20release)
+![Downloads](https://img.shields.io/github/downloads/Sayanthrock-Developer/GitHub-Rock/total?style=for-the-badge&label=Downloads)
+![License](https://img.shields.io/github/license/Sayanthrock-Developer/GitHub-Rock?style=for-the-badge)
 
 ## Virtually connected to the app
 
