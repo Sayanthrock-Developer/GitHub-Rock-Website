@@ -41,8 +41,16 @@ async function loadLive() {
     if (seen && release.tag_name && seen !== release.tag_name) {
       $("newUpdate").textContent = `New update available: ${release.tag_name}. Download it below — no need to edit this website.`;
       $("newUpdate").hidden = false;
+      $("bigUpdateText").textContent = `🎉 New GitHub Rock update: ${release.tag_name} is available!`;
+      if (apk) $("bigUpdateDownload").href = apk.browser_download_url;
+      $("bigUpdateBanner").hidden = false;
     }
     if (release.tag_name) localStorage.setItem("github-rock-seen-version", release.tag_name);
+    if (apk) {
+      const qr = $("downloadQr");
+      qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(apk.browser_download_url)}`;
+      qr.hidden = false;
+    }
     $("whatsNewTitle").textContent = release.tag_name ? `What's new in ${release.tag_name}` : "What's new";
     $("lastChecked").textContent = `Auto-checked ${new Date().toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" })}. New releases appear here automatically.`;
     $("liveStatus").textContent = `Live from GitHub: ${release.tag_name} is the latest release.`;
@@ -85,3 +93,20 @@ $("shareBtn").addEventListener("click", async () => {
   try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("shareBtn").textContent = "Link copied"; } } catch {}
 });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// Big update banner dismiss (shows again for the next new version).
+$("bigUpdateDismiss").addEventListener("click", () => { $("bigUpdateBanner").hidden = true; });
+// Real screenshots only: show this section only if real screenshot files exist
+// in the app repository (docs/screenshots/1.png … 6.png). No fake images.
+(async () => {
+  const grid = $("screenshotGrid");
+  for (let i = 1; i <= 6; i++) {
+    const url = `https://raw.githubusercontent.com/${APP_REPO}/main/docs/screenshots/${i}.png`;
+    const img = new Image();
+    img.alt = `GitHub Rock app screenshot ${i}`;
+    img.loading = "lazy";
+    const ok = await new Promise((res) => { img.onload = () => res(true); img.onerror = () => res(false); img.src = url; });
+    if (ok) grid.appendChild(img);
+  }
+  if (grid.children.length) $("screenshots").hidden = false;
+})();
