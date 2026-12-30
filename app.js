@@ -97,11 +97,11 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
 // Big update banner dismiss (shows again for the next new version).
 $("bigUpdateDismiss").addEventListener("click", () => { $("bigUpdateBanner").hidden = true; });
 // Real screenshots only: show this section only if real screenshot files exist
-// in the app repository (docs/screenshots/1.png … 6.png). No fake images.
+// in this website repository (docs/screenshots/1.svg … 6.svg). No fake images.
 (async () => {
   const grid = $("screenshotGrid");
   for (let i = 1; i <= 6; i++) {
-    const url = `https://raw.githubusercontent.com/${APP_REPO}/main/docs/screenshots/${i}.png`;
+    const url = `docs/screenshots/${i}.svg`;
     const img = new Image();
     img.alt = `GitHub Rock app screenshot ${i}`;
     img.loading = "lazy";
