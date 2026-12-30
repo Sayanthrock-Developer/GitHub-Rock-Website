@@ -21,6 +21,11 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div id="bigUpdateBanner" class="big-update" role="alert" hidden>
+  <strong id="bigUpdateText">New GitHub Rock update available</strong>
+  <a id="bigUpdateDownload" class="button primary" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Download update</a>
+  <button id="bigUpdateDismiss" class="button" type="button">Later</button>
+</div>
 <header class="topbar">
   <a class="brand" href="./" aria-label="GitHub Rock home">
     <img src="https://sayanthrock-developer.github.io/GitHub-Rock/web/icon.svg" alt="GitHub Rock logo" width="42" height="42">
@@ -28,7 +33,7 @@
   </a>
   <nav aria-label="Main">
     <a href="#features">Features</a>
-    <a href="#release">Latest release</a>
+    <a href="#release">What's new</a>
     <a href="#connect">Connect</a>
     <a href="https://github.com/Sayanthrock-Developer/GitHub-Rock">Source</a>
   </nav>
@@ -68,6 +73,11 @@
   </div>
 </section>
 
+<section id="screenshots" class="section" hidden>
+  <h2>App screenshots</h2>
+  <div id="screenshotGrid" class="screenshot-grid"></div>
+</section>
+
 <section id="features" class="section">
   <h2>What it does</h2>
   <div class="grid">
@@ -82,14 +92,22 @@
 
 <section id="release" class="section card">
   <div>
-    <p class="eyebrow">Connected live to the app repository</p>
-    <h2 id="releaseTitle">Latest release</h2>
+    <p class="eyebrow">What's new · auto-updated from GitHub</p>
+    <p id="newUpdate" class="new-update" role="status" hidden></p>
+    <h2 id="whatsNewTitle">What's new</h2>
+    <h3 id="releaseTitle">Latest release</h3>
     <p id="releaseMeta">Release details load directly from GitHub. No copied version numbers.</p>
     <pre id="releaseNotes" hidden></pre>
     <div class="actions">
       <a id="releaseDownload" class="button primary" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Download APK</a>
       <a id="releasePage" class="button" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest">Release notes</a>
       <a id="checksumLink" class="button" href="https://github.com/Sayanthrock-Developer/GitHub-Rock/releases/latest" hidden>SHA-256 checksum</a>
+      <button id="checkUpdateBtn" class="button" type="button">Check for update now</button>
+    </div>
+    <p id="lastChecked" class="note">Checking GitHub for the newest release…</p>
+    <div class="qr-box">
+      <img id="downloadQr" alt="QR code to download the latest GitHub Rock APK" width="220" height="220" hidden>
+      <p class="note">Scan with your phone camera to download the latest APK.</p>
     </div>
   </div>
 </section>
