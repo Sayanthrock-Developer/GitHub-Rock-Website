@@ -27,13 +27,37 @@ footer{border-top:1px solid var(--line);padding:34px clamp(18px,5vw,64px);color:
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.phone{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.phone{animation:none}.carousel-track{transition:none}.carousel-slide.active .shot-btn img{animation:none}.carousel-progress{display:none}}
 
 .new-update{background:linear-gradient(120deg,rgba(79,140,255,.25),rgba(139,92,246,.25));border:1px solid #4f8cff;border-radius:16px;padding:14px 18px;font-weight:700}
 
 .big-update{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:18px;background:linear-gradient(120deg,#2563eb,#7c3aed);font-size:1.15rem;text-align:center}
 .big-update[hidden]{display:none}
-.screenshot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.screenshot-grid img{width:100%;border-radius:24px;border:1px solid var(--line)}
+.carousel{position:relative;max-width:520px;margin:auto}
+.carousel-viewport{overflow:hidden;border-radius:28px;touch-action:pan-y;cursor:grab;outline-offset:4px}
+.carousel-viewport:active{cursor:grabbing}
+.carousel-track{display:flex;transition:transform .65s cubic-bezier(.22,.9,.24,1);will-change:transform}
+.carousel-slide{flex:0 0 100%;margin:0;padding:6px}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:24px}
+.shot-btn img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 55px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.carousel-slide.active .shot-btn img{animation:shotFloat 6s ease-in-out infinite}
+.shot-btn:hover img{transform:scale(1.015)}
+@keyframes shotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.carousel-arrow{position:absolute;top:42%;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(16,23,42,.88);color:var(--text);font-size:1.8rem;line-height:1;cursor:pointer;transition:transform .3s,background .3s;z-index:2}
+.carousel-arrow:hover{transform:scale(1.1);background:rgba(37,99,235,.9)}
+.carousel-arrow.prev{left:-14px}.carousel-arrow.next{right:-14px}
+.carousel-dots{display:flex;justify-content:center;gap:9px;margin-top:16px}
+.carousel-dots button{width:11px;height:11px;border-radius:999px;border:0;padding:0;background:#3a4a72;cursor:pointer;transition:width .4s cubic-bezier(.2,.8,.2,1),background .4s}
+.carousel-dots button.active{width:34px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.carousel-progress{height:4px;border-radius:99px;background:rgba(58,74,114,.45);overflow:hidden;margin-top:14px}
+.carousel-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.carousel-progress span.run{animation:carouselBar 4s linear forwards}
+@keyframes carouselBar{from{width:0}to{width:100%}}
+.carousel-hint{text-align:center;margin-top:10px}
+.lightbox{border:1px solid var(--line);border-radius:24px;background:#0b1224;padding:14px;max-width:min(92vw,560px)}
+.lightbox::backdrop{background:rgba(3,6,14,.82);backdrop-filter:blur(6px)}
+.lightbox img{display:block;max-width:100%;max-height:82vh;margin:auto;border-radius:16px}
+.lightbox-close{position:absolute;top:8px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(16,23,42,.92);color:var(--text);font-size:1.5rem;cursor:pointer}
+@media(max-width:600px){.carousel-arrow.prev{left:6px}.carousel-arrow.next{right:6px}}
 .qr-box{margin-top:22px;text-align:left}
 .qr-box img{background:#fff;border-radius:18px;padding:8px}

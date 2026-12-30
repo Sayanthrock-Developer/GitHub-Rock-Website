@@ -75,12 +75,23 @@
 
 <section id="screenshots" class="section">
   <h2>App screenshots</h2>
-  <div id="screenshotGrid" class="screenshot-grid">
-    <img src="docs/screenshots/1.svg" alt="GitHub Rock app screenshot 1" loading="eager" decoding="async" onerror="this.remove()">
-    <img src="docs/screenshots/2.svg" alt="GitHub Rock app screenshot 2" loading="lazy" decoding="async" onerror="this.remove()">
-    <img src="docs/screenshots/3.svg" alt="GitHub Rock app screenshot 3" loading="lazy" decoding="async" onerror="this.remove()">
-    <img src="docs/screenshots/4.svg" alt="GitHub Rock app screenshot 4" loading="lazy" decoding="async" onerror="this.remove()">
+  <div class="carousel" id="screenshotCarousel" aria-roledescription="carousel" aria-label="GitHub Rock app screenshots">
+    <div class="carousel-viewport" id="carouselViewport" tabindex="0" aria-label="Swipe or use arrow keys to see screenshots">
+      <div class="carousel-track" id="carouselTrack">
+        <figure class="carousel-slide"><button type="button" class="shot-btn" data-full="docs/screenshots/1.svg" aria-label="Open screenshot 1 larger"><img src="docs/screenshots/1.svg" alt="GitHub Rock app screenshot 1" loading="eager" decoding="async" draggable="false"></button></figure>
+        <figure class="carousel-slide"><button type="button" class="shot-btn" data-full="docs/screenshots/2.svg" aria-label="Open screenshot 2 larger"><img src="docs/screenshots/2.svg" alt="GitHub Rock app screenshot 2" loading="lazy" decoding="async" draggable="false"></button></figure>
+      </div>
+    </div>
+    <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Previous screenshot">&#8249;</button>
+    <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Next screenshot">&#8250;</button>
+    <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Choose screenshot"></div>
+    <div class="carousel-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
+    <p class="note carousel-hint">Swipe to slide · tap a screenshot to view it larger</p>
   </div>
+  <dialog id="lightbox" class="lightbox" aria-label="Screenshot preview">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightboxImg" alt="GitHub Rock app screenshot preview">
+  </dialog>
 </section>
 
 <section id="features" class="section">
