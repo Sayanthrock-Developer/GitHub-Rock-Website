@@ -1,0 +1,67 @@
+const APP_REPO = "Sayanthrock-Developer/GitHub-Rock";
+const API = `https://api.github.com/repos/${APP_REPO}`;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => new Intl.NumberFormat("en", { notation: n >= 10000 ? "compact" : "standard" }).format(n);
+const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
+
+async function getJson(url) {
+  const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+  if (!r.ok) throw new Error(`GitHub API ${r.status}`);
+  return r.json();
+}
+
+async function loadLive() {
+  try {
+    const [repo, release] = await Promise.all([
+      getJson(API),
+      getJson(`${API}/releases/latest`),
+    ]);
+    const apk = (release.assets || []).find((a) => a.name.toLowerCase().endsWith(".apk"));
+    const checksum = (release.assets || []).find((a) => a.name.toLowerCase().endsWith(".apk.sha256"));
+    $("statVersion").textContent = release.tag_name || "—";
+    $("statStars").textContent = fmt(repo.stargazers_count || 0);
+    $("statForks").textContent = fmt(repo.forks_count || 0);
+    $("statDownloads").textContent = apk ? fmt(apk.download_count || 0) : "—";
+    $("phoneVersion").textContent = release.tag_name ? `Android app · ${release.tag_name}` : "Android app";
+    $("releaseTitle").textContent = release.name || `GitHub Rock ${release.tag_name || ""}`;
+    const date = release.published_at ? new Date(release.published_at).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" }) : "";
+    $("releaseMeta").textContent = [date && `Published ${date}`, apk && `${apk.name} · ${mb(apk.size)}`, apk && `${fmt(apk.download_count || 0)} downloads`].filter(Boolean).join(" · ");
+    if (apk) {
+      $("downloadBtn").href = apk.browser_download_url;
+      $("downloadBtn").textContent = `Download ${release.tag_name} APK`;
+      $("releaseDownload").href = apk.browser_download_url;
+    }
+    if (release.html_url) $("releasePage").href = release.html_url;
+    if (checksum) { $("checksumLink").href = checksum.browser_download_url; $("checksumLink").hidden = false; }
+    if (release.body) { $("releaseNotes").textContent = release.body; $("releaseNotes").hidden = false; }
+    $("liveStatus").textContent = `Live from GitHub: ${release.tag_name} is the latest release.`;
+  } catch (e) {
+    $("liveStatus").textContent = "Live release details could not load. The download button opens the latest GitHub release.";
+    $("releaseMeta").textContent = "Open the release page for the newest version and APK.";
+  }
+}
+loadLive();
+
+// Smooth original reveal animations (behaviour studied, no code copied).
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".hero > div, .section, .grid article, .stats div").forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.transitionDelay = reduced ? "0ms" : `${Math.min(i % 6, 5) * 70}ms`;
+});
+if (reduced || !("IntersectionObserver" in window)) {
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+}
+
+let installPrompt = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; $("installBtn").hidden = false; });
+$("installBtn").addEventListener("click", async () => { if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $("installBtn").hidden = true; } });
+$("shareBtn").addEventListener("click", async () => {
+  const data = { title: "GitHub Rock", text: "Free open-source GitHub client for Android", url: location.href };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("shareBtn").textContent = "Link copied"; } } catch {}
+});
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
